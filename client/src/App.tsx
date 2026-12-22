@@ -2,8 +2,8 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from "react"
 import {
   ChartLine,
   ClipboardList,
-  Dumbbell,
   House,
+  Info,
   LibraryBig,
   Lock,
   LogOut,
@@ -39,7 +39,9 @@ import {
   type Screen,
 } from "./screens";
 import { RestTimer, WorkoutScreen } from "./workout";
-import logoNojuice from "./assets/logo-nojuice-dark.webp";
+import { logoNojuice } from "./assets/logo";
+import { appIcon } from "./assets/app-icon";
+import { AboutModal, CreditFooter } from "./credits";
 
 const FIELDS = actionFields<typeof Actions>();
 const ACTIVE_KEY = "app-treino-supabase-active";
@@ -70,6 +72,7 @@ export function App() {
   const [active, setActiveState] = useState<ActiveWorkout | null>(() => loadActive());
   const [rest, setRest] = useState<{ endsAt: number; total: number } | null>(null);
   const [notice, setNotice] = useState("");
+  const [aboutOpen, setAboutOpen] = useState(false);
   const restTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const setActive = useCallback((next: ActiveWorkout | null) => {
@@ -231,14 +234,18 @@ export function App() {
 
   if (!session) {
     return (
-      <LoginScreen
-        notice={notice}
-        onLogin={(s) => {
-          setSession(s);
-          setSessionState(s);
-          setNotice("");
-        }}
-      />
+      <>
+        <LoginScreen
+          notice={notice}
+          onAbout={() => setAboutOpen(true)}
+          onLogin={(s) => {
+            setSession(s);
+            setSessionState(s);
+            setNotice("");
+          }}
+        />
+        {aboutOpen ? <AboutModal onClose={() => setAboutOpen(false)} /> : null}
+      </>
     );
   }
 
@@ -247,9 +254,7 @@ export function App() {
       <header className="topbar pt-safe">
         <div className="topbar-in">
           <div className="brand">
-            <span className="mark">
-              <Dumbbell />
-            </span>
+            <img className="mark-img" src={appIcon} alt="" draggable={false} />
             NOJUICE <span>Workout</span>
           </div>
           <nav className="topnav" aria-label="Navegação principal">
@@ -267,6 +272,14 @@ export function App() {
           <div className="sp" />
           <div className="user-chip">
             <span className="email">{session.email}</span>
+            <button
+              type="button"
+              className="icon-btn"
+              aria-label="Sobre o NOJUICE Workout"
+              onClick={() => setAboutOpen(true)}
+            >
+              <Info />
+            </button>
             <button type="button" className="icon-btn" aria-label="Sair da conta" onClick={logout}>
               <LogOut />
             </button>
@@ -334,15 +347,18 @@ export function App() {
           />
         )}
 
-        <footer>
-          <span>
-            Dados de exercícios:{" "}
-            <a href="https://movekit.com" target="_blank" rel="noopener noreferrer">
-              MoveKit
-            </a>{" "}
-            (CC BY 4.0)
-          </span>
-          <span>Seus treinos ficam salvos na sua conta</span>
+        <footer className="app-footer">
+          <CreditFooter onAbout={() => setAboutOpen(true)} />
+          <div className="footer-note">
+            <span>
+              Dados de exercícios:{" "}
+              <a href="https://movekit.com" target="_blank" rel="noopener noreferrer">
+                MoveKit
+              </a>{" "}
+              (CC BY 4.0)
+            </span>
+            <span>Seus treinos ficam salvos na sua conta</span>
+          </div>
         </footer>
       </main>
 
@@ -367,6 +383,7 @@ export function App() {
       </nav>
 
       <RestTimer rest={rest} onSkip={skipRest} onPlus={plusRest} />
+      {aboutOpen ? <AboutModal onClose={() => setAboutOpen(false)} /> : null}
     </div>
   );
 }
@@ -374,9 +391,11 @@ export function App() {
 function LoginScreen({
   notice,
   onLogin,
+  onAbout,
 }: {
   notice: string;
   onLogin: (session: Session) => void;
+  onAbout: () => void;
 }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -470,6 +489,7 @@ function LoginScreen({
           {submitting ? "Entrando…" : "Entrar"}
         </button>
       </form>
+      <CreditFooter onAbout={onAbout} />
     </main>
   );
 }

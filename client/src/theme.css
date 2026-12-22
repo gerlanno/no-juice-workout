@@ -325,3 +325,42 @@ textarea.field{min-height:76px;resize:vertical}
 .history-row .l b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .history-row .l small{color:var(--faint)}
 .history-row .r{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+
+/* --- créditos do autor / sobre (open source) --- */
+.brand .mark-img{width:34px;height:34px;border-radius:10px;object-fit:cover;flex:none;border:1px solid var(--line)}
+.credit-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;color:var(--faint);font-size:13px;text-align:center}
+.credit-footer b{color:var(--muted);font-weight:600}
+.social-links{display:inline-flex;align-items:center;gap:4px}
+.social-links a{display:inline-flex;align-items:center;gap:7px;color:var(--muted);text-decoration:none;border-radius:9px;padding:7px;min-height:36px;min-width:36px;justify-content:center}
+.social-links a svg{width:17px;height:17px}
+.social-links a:hover{color:var(--lime)}
+.credit-about{color:var(--muted);font-weight:600;font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;min-height:36px}
+.credit-about:hover{color:var(--lime)}
+.login-wrap .credit-footer{margin:2px 0 22px;max-width:420px}
+.login-card{margin-bottom:6px}
+.app-footer{display:block}
+.footer-note{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;margin-top:10px}
+.app-footer .credit-footer{justify-content:flex-start;text-align:left}
+@media(max-width:640px){.app-footer .credit-footer{justify-content:center;text-align:center}.footer-note{justify-content:center;text-align:center}}
+.about-logo{width:min(100%,380px);height:auto;margin:10px auto 4px;border-radius:16px;-webkit-mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 3.5%,#000 97.5%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 3.5%,#000 97.5%,transparent);mask-composite:intersect}
+.about-text{color:var(--muted);margin-top:12px;text-align:center}
+.about-author{margin-top:20px;background:var(--surface);border:1px solid var(--line-soft);border-radius:16px;padding:18px;text-align:center}
+.about-author small{display:block;color:var(--faint);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.about-author b{display:block;font-size:19px;margin-top:4px}
+.about-author b span{color:var(--lime);font-weight:600}
+.social-links.labeled{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:12px}
+.social-links.labeled a{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;font-weight:600;font-size:14px;color:var(--text)}
+.social-links.labeled a:hover{border-color:var(--lime);color:var(--lime)}
+.about-repo{margin-top:14px;text-decoration:none}
+.about-credit{color:var(--faint);font-size:13px;text-align:center;margin-top:16px}
+.about-credit a{color:var(--muted)}
+/* login + créditos cabendo acima da barra inferior do celular */
+@media(max-height:860px) and (max-width:700px){
+  .login-wrap{gap:8px;padding-top:14px;padding-bottom:14px;justify-content:flex-start}
+  .login-logo{width:min(54vw,224px)}
+  .login-card{padding:18px 22px}
+  .login-card h1{font-size:27px}
+  .login-card .sub{font-size:14px}
+  .login-card .field-label{margin-top:10px}
+  .login-wrap .credit-footer{margin-bottom:4px}
+}
