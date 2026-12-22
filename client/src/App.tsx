@@ -5,7 +5,9 @@ import {
   Dumbbell,
   House,
   LibraryBig,
+  Lock,
   LogOut,
+  Mail,
 } from "lucide-react";
 import { actionFields } from "@hatch/space-sdk/fields" with { type: "macro" };
 import type { Actions } from "../../server/src/actions";
@@ -37,7 +39,7 @@ import {
   type Screen,
 } from "./screens";
 import { RestTimer, WorkoutScreen } from "./workout";
-import loginBg from "./assets/login-bg.webp";
+import logoNojuice from "./assets/logo-nojuice-dark.webp";
 
 const FIELDS = actionFields<typeof Actions>();
 const ACTIVE_KEY = "app-treino-supabase-active";
@@ -405,15 +407,12 @@ function LoginScreen({
 
   return (
     <main className="login-wrap min-h-dvh-safe pb-safe">
-      <img className="login-bg" src={loginBg} alt="" aria-hidden="true" />
-      <div className="login-brand">
-        <span className="mark">
-          <Dumbbell />
-        </span>
-        <span className="login-brand-text">
-          NOJUICE <span>WORKOUT</span>
-        </span>
-      </div>
+      <img
+        className="login-logo"
+        src={logoNojuice}
+        alt="NOJUICE Workout"
+        draggable={false}
+      />
       <form className="login-card" onSubmit={submit}>
         <h1>Seu treino, registrado</h1>
         <p className="sub">
@@ -428,29 +427,35 @@ function LoginScreen({
         <label className="field-label" htmlFor="login-email">
           E-mail
         </label>
-        <input
-          {...FIELDS.sbLogin.email}
-          id="login-email"
-          type="email"
-          className="field"
-          autoComplete="email"
-          placeholder="voce@exemplo.com"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
+        <div className="field-wrap">
+          <Mail className="field-icon" aria-hidden="true" />
+          <input
+            {...FIELDS.sbLogin.email}
+            id="login-email"
+            type="email"
+            className="field"
+            autoComplete="email"
+            placeholder="voce@exemplo.com"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+        </div>
         <label className="field-label" htmlFor="login-senha">
           Senha
         </label>
-        <input
-          {...FIELDS.sbLogin.password}
-          id="login-senha"
-          type="password"
-          className="field"
-          autoComplete="current-password"
-          placeholder="Sua senha"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
+        <div className="field-wrap">
+          <Lock className="field-icon" aria-hidden="true" />
+          <input
+            {...FIELDS.sbLogin.password}
+            id="login-senha"
+            type="password"
+            className="field"
+            autoComplete="current-password"
+            placeholder="Sua senha"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+        </div>
         {error ? (
           <div className="form-error" role="alert">
             {error}
