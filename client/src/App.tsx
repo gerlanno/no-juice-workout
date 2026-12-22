@@ -37,6 +37,7 @@ import {
   type Screen,
 } from "./screens";
 import { RestTimer, WorkoutScreen } from "./workout";
+import loginBg from "./assets/login-bg.webp";
 
 const FIELDS = actionFields<typeof Actions>();
 const ACTIVE_KEY = "app-treino-supabase-active";
@@ -403,7 +404,8 @@ function LoginScreen({
   };
 
   return (
-    <main className="login-wrap">
+    <main className="login-wrap min-h-dvh-safe pb-safe">
+      <img className="login-bg" src={loginBg} alt="" aria-hidden="true" />
       <form className="login-card" onSubmit={submit}>
         <div className="brand">
           <span className="mark">
@@ -454,8 +456,8 @@ function LoginScreen({
         ) : null}
         <button
           type="submit"
-          className="btn btn-lime btn-block"
-          style={{ marginTop: 24 }}
+          className="btn btn-login btn-block"
+          style={{ marginTop: 18 }}
           disabled={submitting}
         >
           {submitting ? "Entrando…" : "Entrar"}
