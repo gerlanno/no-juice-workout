@@ -406,13 +406,15 @@ function LoginScreen({
   return (
     <main className="login-wrap min-h-dvh-safe pb-safe">
       <img className="login-bg" src={loginBg} alt="" aria-hidden="true" />
+      <div className="login-brand">
+        <span className="mark">
+          <Dumbbell />
+        </span>
+        <span className="login-brand-text">
+          NOJUICE <span>WORKOUT</span>
+        </span>
+      </div>
       <form className="login-card" onSubmit={submit}>
-        <div className="brand">
-          <span className="mark">
-            <Dumbbell />
-          </span>
-          NOJUICE <span>Workout</span>
-        </div>
         <h1>Seu treino, registrado</h1>
         <p className="sub">
           Entre com a mesma conta dos seus outros apps pra ver suas rotinas, séries e
